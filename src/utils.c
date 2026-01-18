@@ -117,11 +117,12 @@ void clearScreen() {
     system("cls");  //Windows command to clear screen
 }
 
-//Function to pause and wait for user to press Enter
+// Function to pause and wait for user to press Enter
 void pressEnterToContinue() {
     printf("Press Enter to continue...");
-    while(getch() != '\n'); //Clear input buffer
-    getchar(); //Wait for Enter key
+    fflush(stdout); // Ensure message is displayed immediately
+    int ch;
+    while ((ch = _getch()) != '\r'); // '\r' is Enter key (carriage return)
 }
 
 // Function to generate a random 4-digit OTP

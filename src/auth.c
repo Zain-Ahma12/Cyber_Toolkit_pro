@@ -236,8 +236,8 @@ User login() {
         if (adminFile != NULL) {
             while (fgets(fileLine, sizeof(fileLine), adminFile)) { // fgets() reads a line from the file and stores it in fileLine
                 // Parse line: username|password
-                sscanf(fileLine, "%[^|]|%[^|]", fileUsername, filePassword); // sscanf() extracts username and password from the line
-
+                sscanf(fileLine, "%[^|]|%[^\n]", fileUsername, filePassword); // sscanf() extracts username and password from the line
+                
                 // Check if credentials match
                 if (strcmp(enteredUsername, fileUsername) == 0 && strcmp(enteredPassword, filePassword) == 0) {
                     // Login Successful - Update user struct

@@ -2,6 +2,10 @@
 #include <stdlib.h>
 #include "utils.h"
 #include "user.h"
+#include "auth.h"
+#include "utils.h"
+#include "admin.h"
+#include "services.h"
 
 
 
@@ -11,12 +15,18 @@
 void displayLogo() {
     setColor(COLOR_CYAN);
     printf("\n");
-    printf("   ____      _                ____           _ _    _ _   \n");
-    printf("  / ___|   _| |__   ___ _ __ |_  _|__   ___ | | | _(_) |_ \n");
-    printf(" | |  | | | | '_ \\ / _ \\ '__| | |/ _ \\ / _ \\| | |/ / | __|\n");
-    printf(" | |__| |_| | |_) |  __/ |  | | | (_) | (_) | |   <| | |_ \n");
-    printf("  \\____\\__, |_.__/ \\___|_|  |_|_|\\___/ \\___/|_|_|\\_\\_|\\__|\n");
-    printf("        |___/                                         \n");
+    const char *logo[] = {
+        "╭━━━╮╭╮╱╱╭╮╭━━╮╱╭━━━╮╭━━━╮╭━━━╮╭━━━╮╭━━━╮╭╮╱╭╮╭━━━╮╭━━╮╭━━━━╮╭╮╱╱╭╮╱╱╱╭━━━━╮╭━━━╮╭━━━╮╭╮╱╱╱╭╮╭━╮╭━━╮╭━━━━╮╱╱╱╭━━━╮╭━━━╮╭━━━╮╱╱╱ ",
+        "┃╭━╮┃┃╰╮╭╯┃┃╭╮┃╱┃╭━━╯┃╭━╮┃┃╭━╮┃┃╭━━╯┃╭━╮┃┃┃╱┃┃┃╭━╮┃╰┫┣╯┃╭╮╭╮┃┃╰╮╭╯┃╱╱╱┃╭╮╭╮┃┃╭━╮┃┃╭━╮┃┃┃╱╱╱┃┃┃╭╯╰┫┣╯┃╭╮╭╮┃╱╱╱┃╭━╮┃┃╭━╮┃┃╭━╮┃╱╱╱ ",
+        "┃┃╱╰╯╰╮╰╯╭╯┃╰╯╰╮┃╰━━╮┃╰━╯┃┃╰━━╮┃╰━━╮┃┃╱╰╯┃┃╱┃┃┃╰━╯┃╱┃┃╱╰╯┃┃╰╯╰╮╰╯╭╯╱╱╱╰╯┃┃╰╯┃┃╱┃┃┃┃╱┃┃┃┃╱╱╱┃╰╯╯╱╱┃┃╱╰╯┃┃╰╯╱╱╱┃╰━╯┃┃╰━╯┃┃┃╱┃┃╱╱╱ ",
+        "┃┃╱╭╮╱╰╮╭╯╱┃╭━╮┃┃╭━━╯┃╭╮╭╯╰━━╮┃┃╭━━╯┃┃╱╭╮┃┃╱┃┃┃╭╮╭╯╱┃┃╱╱╱┃┃╱╱╱╰╮╭╯╱╱╱╱╱╱┃┃╱╱┃┃╱┃┃┃┃╱┃┃┃┃╱╭╮┃╭╮┃╱╱┃┃╱╱╱┃┃╱╱╱╱╱┃╭━━╯┃╭╮╭╯┃┃╱┃┃╱╱╱ ",
+        "┃╰━╯┃╱╱┃┃╱╱┃╰━╯┃┃╰━━╮┃┃┃╰╮┃╰━╯┃┃╰━━╮┃╰━╯┃┃╰━╯┃┃┃┃╰╮╭┫┣╮╱╱┃┃╱╱╱╱┃┃╱╱╱╱╱╱╱┃┃╱╱┃╰━╯┃┃╰━╯┃┃╰━╯┃┃┃┃╰╮╭┫┣╮╱╱┃┃╱╱╱╱╱┃┃╱╱╱┃┃┃╰╮┃╰━╯┃╱╱╱ ",
+        "╰━━━╯╱╱╰╯╱╱╰━━━╯╰━━━╯╰╯╰━╯╰━━━╯╰━━━╯╰━━━╯╰━━━╯╰╯╰━╯╰━━╯╱╱╰╯╱╱╱╱╰╯╱╱╱╱╱╱╱╰╯╱╱╰━━━╯╰━━━╯╰━━━╯╰╯╰━╯╰━━╯╱╱╰╯╱╱╱╱╱╰╯╱╱╱╰╯╰━╯╰━━━╯╱╱╱  ",
+        NULL
+    };
+    for (int i = 0; logo[i] != NULL; i++) {
+        printf("%s\n", logo[i]);
+    }
     printf("\n");
     resetColor();
     setColor(COLOR_YELLOW);
@@ -26,6 +36,22 @@ void displayLogo() {
     printf("               Your Security, Our Priority\n");
     resetColor();
     printf("\n");
+}
+
+//Function to display Thank You Logo
+void ThankYouLogo(){
+    setColor(COLOR_GREEN);
+    char *logo[] = {
+        " _____  _  _    _    _  _  _  _    _    _   ___   _   _",
+        "|_   _|| || |  /_\\  | \\| || |/ /   \\ \\ / / / _ \\ | | | |",
+        "  | |  | __ | / _ \\ | .` || ' <     \\ V / | (_) || |_| |",
+        "  |_|  |_||_|/_/ \\_\\|_|\\_||_|\\_\\     |_|   \\___/  \\___/",
+        NULL};
+    for (int i = 0; logo[i] != NULL; i++) {
+        printf("%s\n", logo[i]);
+    }
+    printf("\n");
+    resetColor();
 }
 
 //Function to initialize date files
@@ -70,34 +96,24 @@ void initializeDateFiles(){
     }
 
     //Check and create admin_otp.txt if doesn't exist
-    //if exist open it and put a random otp in new line
+    //if exist open it and clear the file and put a new otp
     //if doesn't exist create it and put a random otp in new line
-    fp = fopen("../data/otp/admin_otp.txt", "r"); //Open file in read mode
-
-    if (fp == NULL) {
-        fp = fopen("../data/otp/admin_otp.txt", "w"); //Open file in write mode, if doesn't exist, it will be created
-        if (fp != NULL) {
-            int otp = generateOTP();
-            fprintf(fp, "%d", otp);
-            fclose(fp);
-            setColor(COLOR_MAGENTA);
-            printf("\n*** FIRST TIME SETUP ***\n");
-            resetColor();
-            pressEnterToContinue();
-        }else{
-            setColor(COLOR_RED);
-            printf("Error: Could not create/access admin_otp.txt file.\n");
-            resetColor();
-            hasError = 1;
-        }
-    }else{
-        //if exist open it and put a random otp in new line
+    int otp = generateOTP();
+    fp = fopen("../data/otp/admin_otp.txt", "w"); //Open file in write mode (creates if doesn't exist, clears if does)
+    
+    if (fp != NULL) {
+        fprintf(fp, "%d", otp);
         fclose(fp);
-        fp = fopen("../data/otp/admin_otp.txt", "a"); //Open file in append mode
-        int otp = generateOTP();
-        fprintf(fp, "\n%d", otp);
-        fclose(fp);
+        setColor(COLOR_MAGENTA);
+        printf("\n*** ADMIN OTP GENERATED ***\n");
+        resetColor();
+    } else {
+        setColor(COLOR_RED);
+        printf("Error: Could not create/access admin_otp.txt file.\n");
+        resetColor();
+        hasError = 1;
     }
+    fclose(fp);
 }
 
 //Main program entry point
@@ -183,6 +199,7 @@ int main() {
 
             case 3:
                 //Exit program
+                ThankYouLogo();
                 printf("\nThank you for using CyberSecurity Toolkit Pro!\n");
                 printf("Stay safe and secure!\n");
                 printf("Goodbye!\n");

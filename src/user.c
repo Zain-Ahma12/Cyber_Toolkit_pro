@@ -263,10 +263,6 @@ void viewTransactionHistory(User *user) {
         return;
     }
 
-    printf("Service Name   | Cost   | Date Time   | Balance After Transaction\n");
-    printf("%-20s|%-10s|%-20s|%-20s\n", "Service Name", "Cost", "Date Time", "Balance After Transaction");
-    printf("-------------------------------------------------------------------------------------\n");
-
     // Display last 10 transaction (or all if less than 10)
     int displayCount = 0;
     int maxDisplay = (count > 10)? 10 : count;

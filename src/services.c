@@ -45,7 +45,7 @@ void encryptDecypt() {
     setColor(COLOR_GREEN);
     printf("\nResult: %s\n", text);
     resetColor();
-    pressEnterToContinue();
+    //pressEnterToContinue();
 }
 
 // Service 2: File Integrity Check (simple checksum)
@@ -117,7 +117,7 @@ void fileIntegrity() {
         resetColor();
     }
 
-    pressEnterToContinue();
+    //pressEnterToContinue();
 }
 
 // Service 3: Password Tools
@@ -170,7 +170,7 @@ void passwordTool() {
         }
     }
 
-    pressEnterToContinue();
+    //pressEnterToContinue();
 }
 
 // Service 4: File Shredder (Secure Delete)
@@ -216,7 +216,7 @@ void fileShredder() {
         printf("Error: Could not delete file.\n");
         resetColor();
     }
-    pressEnterToContinue();
+    //pressEnterToContinue();
 }
 
 // Service 5: IP Analyzer
@@ -286,7 +286,7 @@ Class C: 192.168.0.0 to 192.168.255.255 (the most common for home and small offi
     } else {
         printf("This is not a private IP address\n");
     }
-    pressEnterToContinue();
+    //pressEnterToContinue();
 }
 
 // Service 6: Text to Hex Converter
@@ -305,7 +305,7 @@ void textToHex() {
         printf("%02x", text[i]); //%02x is a format specifier that prints the character as a two-digit hexadecimal number
     }
     printf("\n");
-    pressEnterToContinue();
+    //pressEnterToContinue();
 }
 
 // Service 7: Binary/Decimal/Hex Converter
@@ -356,9 +356,9 @@ void numberConverter() {
         printf("Hexadecimal representation: %X\n", decimal); // %X is a format specifier that prints the decimal number as a hexadecimal number
     } else if (choice == 3){
         // Binary to Decimal
-        int binary[33]; // Array to store binary representation
+        char binary[33]; // Array to store binary representation
         printf("Enter the binary number: ");
-        scanf("%d", &binary);
+        scanf("%s", &binary);
 
         int decimal = 0;
         int len = strlen(binary); // Get the length of the binary string
@@ -383,7 +383,7 @@ void numberConverter() {
     } else {
         printf("Invalid choice. Please try again.\n");
     }
-    pressEnterToContinue();
+    //pressEnterToContinue();
 }
 
 // Service 8: Simple Hash Generator
@@ -434,5 +434,5 @@ Return Value: The final value of hash is returned. Integer overflow is an expect
     printf("Use SHA-256 or bcrypt for real security.\n");
     resetColor();
 
-    pressEnterToContinue();
+    //pressEnterToContinue();
 }
